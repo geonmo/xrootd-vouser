@@ -31,6 +31,20 @@ xrootd-multiuser 가 엔티티 이름으로 합니다.
 두 플러그인 모두 거부하지 않습니다. VO 가 없을 때의 거부는 `-vomsat:2`(gsi)와
 `http.secxtractor required`(HTTP)가 합니다.
 
+## 인증 채널·설정 순서·기본 플러그인의 한계
+
+처리 순서(xroot gsi·HTTPS 각각), 지시어를 넣는 순서와 이유, 기본 플러그인만으로
+"미등록 DN + VO → cms" 를 만들 수 없는 이유는 [README.md](README.md) 1~3절에 자세히 있습니다.
+요약:
+
+- xroot: gsi(인증서 검증 → libXrdVoms `vos=cms` 필수 → grid-mapfile `-gmapopt:1`)
+  → `sec.entitylib` VoUser → `ofs.authlib`(Macaroons → SciTokens → acc.authdb) → multiuser.
+- HTTPS: `http.secxtractor required` VoUser(내부에서 libXrdVoms 호출) → `http.gridmap`
+  (등록 DN 이면 덮어씀) → 토큰·acc.authdb → multiuser.
+- 기본 옵션의 한계: `-gmapopt` 에 대체 계정 지정이 없음, grid-mapfile 패턴은 해시 순서로
+  검사·VO 를 못 봄, AUTHZVO 는 등록 계정까지 덮어씀, GMAPDN 은 공백 DN 불가·결과가
+  우선됨, XrdHttp 는 매핑 훅이 없음, acc.authdb 는 계정을 바꾸지 않음.
+
 ## 옵션
 
 ```
