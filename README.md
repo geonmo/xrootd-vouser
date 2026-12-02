@@ -172,7 +172,7 @@ sysHandleAuthentication: Failed extracting required VOMS info for DN: <DN>   HTT
 ## 5. Build
 
 ```
-dnf install xrootd-server-devel xrootd-private-devel cmake gcc-c++
+dnf install xrootd-server-devel xrootd-private-devel openssl-devel cmake gcc-c++
 cmake -S . -B build -DBUILD_TESTS=ON && cmake --build build && ctest --test-dir build
 ```
 

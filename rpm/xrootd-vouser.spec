@@ -6,7 +6,7 @@ Summary:   VO fallback account for unmapped X509/VOMS clients of XRootD
 License:   Apache-2.0
 URL:       https://github.com/geonmo/xrootd-vouser
 # Generated from:
-# git archive --prefix=xrootd-vouser-%{version}/ -o ~/rpmbuild/SOURCES/xrootd-vouser-%{version}.tar.gz HEAD
+# git archive --prefix=xrootd-vouser-<version>/ -o ~/rpmbuild/SOURCES/xrootd-vouser-<version>.tar.gz HEAD
 Source0:   %{name}-%{version}.tar.gz
 
 # xrootd major to build against: rpmbuild --define 'xrootd_major 6'
@@ -15,6 +15,8 @@ Source0:   %{name}-%{version}.tar.gz
 
 BuildRequires: cmake >= 3.16
 BuildRequires: gcc-c++
+# XrdHttpSecXtractor.hh includes openssl/ssl.h
+BuildRequires: openssl-devel
 BuildRequires: xrootd-server-devel >= 1:%{xrootd_major}.0
 BuildRequires: xrootd-server-devel <  1:%{xrootd_next_major}
 BuildRequires: xrootd-private-devel >= 1:%{xrootd_major}.0

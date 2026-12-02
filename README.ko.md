@@ -58,7 +58,7 @@ HTTP 만: xtractor=<라이브러리> -- <그 라이브러리의 인자>
 ## 빌드
 
 ```
-dnf install xrootd-server-devel xrootd-private-devel cmake gcc-c++
+dnf install xrootd-server-devel xrootd-private-devel openssl-devel cmake gcc-c++
 cmake -S . -B build -DBUILD_TESTS=ON && cmake --build build && ctest --test-dir build
 ```
 
