@@ -1,6 +1,6 @@
 Name:      xrootd-vouser
 Version:   1.0.0
-Release:   2%{?dist}
+Release:   3%{?dist}
 Summary:   VO fallback account for unmapped X509/VOMS clients of XRootD
 
 License:   Apache-2.0
@@ -56,6 +56,9 @@ gsi/XrdHttp gridmap, libXrdVoms and XrdAcc/SciTokens/Macaroons.
 %{_libdir}/libXrdHttpVoUser-%{xrootd_major}.so
 
 %changelog
+* Fri Dec 11 2026 Geonmo Ryu <geonmo@kisti.re.kr> - 1.0.0-3
+- Rebuild against xrootd 6.2.2-1.1.osg26 (OSG 26 release repository)
+
 * Fri Dec 04 2026 Geonmo Ryu <geonmo@kisti.re.kr> - 1.0.0-2
 - Rebuild against xrootd 6.2.2-1.1.osg25up
 

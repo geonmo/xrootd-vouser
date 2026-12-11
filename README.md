@@ -176,7 +176,7 @@ dnf install xrootd-server-devel xrootd-private-devel openssl-devel cmake gcc-c++
 cmake -S . -B build -DBUILD_TESTS=ON && cmake --build build && ctest --test-dir build
 ```
 
-RPMs for EL9 built against OSG xrootd 6 (`6.2.1-1.1.osg25up.el9`) are attached
+RPMs for EL9 built against OSG xrootd 6 (`6.2.2-1.1.osg26.el9`) are attached
 to the GitHub releases (workflow `rpm-xrootd6`, script `rpm/ci-build.sh`).
 
 ## License

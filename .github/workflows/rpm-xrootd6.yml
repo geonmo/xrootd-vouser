@@ -1,4 +1,4 @@
-# Build the RPM against xrootd 6 (6.2.2-1.1.osg25up.el9 from OSG) and attach it to the GitHub release.
+# Build the RPM against OSG 26 xrootd 6.2.2-1.1.osg26.el9 (osg 26-main release repository) and attach it to the GitHub release.
 #   - push to main: build only (check; the RPMs are kept as a workflow artifact)
 #   - push a tag v*: build that tag and attach the RPMs to its release
 #   - Actions > rpm-xrootd6 > Run workflow (tag=...): rebuild an existing tag and attach
@@ -22,10 +22,10 @@ jobs:
     env:
       REF: ${{ inputs.tag || github.ref_name }}
       SPEC: rpm/xrootd-vouser.spec
-      DIST: .osg25up.el9
+      DIST: .osg26.el9
       XROOTD_MAJOR: "6"
-      XROOTD_VERSION: 6.2.2-1.1.osg25up.el9
-      XROOTD_REPOS: "osg-upcoming osg-upcoming-testing"
+      XROOTD_VERSION: 6.2.2-1.1.osg26.el9
+      OSG_SERIES: 26-main
     steps:
       - run: dnf -y -q install git
       - uses: actions/checkout@v4

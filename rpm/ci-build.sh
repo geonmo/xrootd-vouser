@@ -1,21 +1,23 @@
 #!/bin/bash
 # Build the RPM and SRPM inside an AlmaLinux 9 container (GitHub Actions).
 #   SPEC            spec file path relative to the repository root
-#   DIST            %{dist} value, e.g. .osg25.el9
+#   OSG_SERIES      OSG release series to install the repositories from (default 26-main)
+#   DIST            %{dist} value, e.g. .osg26.el9
 #   XROOTD_MAJOR    6 (passed to the spec as xrootd_major: dependency range, plugin suffix)
-#   XROOTD_VERSION  xrootd devel packages to build against (epoch 1), e.g. 5.9.7-1.2.osg25.el9
-#   XROOTD_REPOS    extra OSG repositories to enable, e.g. osg-upcoming-development (optional)
+#   XROOTD_VERSION  xrootd devel packages to build against (epoch 1), e.g. 6.2.2-1.1.osg26.el9
+#   XROOTD_REPOS    extra OSG repositories to enable, e.g. osg-testing (optional)
 #   OUT             directory to copy the built RPMs into (default: dist/)
 # Usage: rpm/ci-build.sh   (run from the repository root, checkout of the commit to build)
 set -euo pipefail
 : "${SPEC:?}" "${DIST:?}" "${XROOTD_MAJOR:?}" "${XROOTD_VERSION:?}"
 OUT=${OUT:-dist}
+OSG_SERIES=${OSG_SERIES:-26-main}
 enable=()
 for r in ${XROOTD_REPOS:-}; do enable+=(--enablerepo="$r"); done
 
 dnf -y -q install epel-release dnf-plugins-core
 dnf config-manager --set-enabled crb
-dnf -y -q install https://repo.opensciencegrid.org/osg/25-main/osg-25-main-el9-release-latest.rpm
+dnf -y -q install "https://repo.opensciencegrid.org/osg/${OSG_SERIES}/osg-${OSG_SERIES}-el9-release-latest.rpm"
 dnf -y -q "${enable[@]}" install git rpm-build rpmdevtools gzip \
   "xrootd-devel-1:${XROOTD_VERSION}" "xrootd-server-devel-1:${XROOTD_VERSION}" \
   "xrootd-private-devel-1:${XROOTD_VERSION}" "xrootd-server-libs-1:${XROOTD_VERSION}"
